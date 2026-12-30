@@ -57,8 +57,8 @@
 | Validate findings against each submitted chunk | Workflow | ✅ Done | `internal/review/runner.go:85`, `internal/review/review.go:72`, `internal/review/review_test.go:218` | Local criteria passed |
 | Verify provider selection, output and failure exits | Workflow | ✅ Done | `internal/provider/openai/openai_test.go:12`, `internal/provider/anthropic/anthropic_test.go:12`, `internal/render/render_test.go:11`, `internal/cli/cli_test.go:352` | Local criteria passed |
 | Review a real push range through the opt-in hook | Workflow | ✅ Done | `internal/hook/hook.go:19`, `internal/hook/hook_test.go:12`, `internal/cli/cli_test.go:435` | Local criteria passed |
-| Build distributions and correct provider disclosures | Release | ✅ Done | `go.mod:1`, `.goreleaser.yaml:1`, `site/index.html:1`, `README.md:44` | Local criteria passed |
-| Restore the public site | Release | 🛑 Broken | `README.md:17`, `curl -sS -D - -o /dev/null https://scrute.rejisterjack.com/ → HTTP 402, x-vercel-error DEPLOYMENT_DISABLED` | The public URL returned DEPLOYMENT_DISABLED. Restore hosting and deploy the reviewed revision, then repeat the public check. |
+| Build distributions and correct provider disclosures | Release | ✅ Done | `go.mod:1`, `.goreleaser.yaml:1`, `site/index.html:1`, `README.md:46` | Local criteria passed |
+| Restore the public site | Release | 🛑 Broken | `README.md:19`, `curl -sS -D - -o /dev/null https://scrute.rejisterjack.com/ → HTTP 402, x-vercel-error DEPLOYMENT_DISABLED` | The public URL returned DEPLOYMENT_DISABLED. Restore hosting and deploy the reviewed revision, then repeat the public check. |
 
 ## 6. Completion summary
 

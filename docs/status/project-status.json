@@ -79,7 +79,7 @@
       "go.mod:1",
       ".goreleaser.yaml:1",
       "site/index.html:1",
-      "README.md:44"
+      "README.md:46"
     ],
     "missing": "",
     "source_doc": "README.md § Install"
@@ -89,7 +89,7 @@
     "phase": "Release",
     "status": "🛑 Broken",
     "evidence": [
-      "README.md:17",
+      "README.md:19",
       "curl -sS -D - -o /dev/null https://scrute.rejisterjack.com/ → HTTP 402, x-vercel-error DEPLOYMENT_DISABLED"
     ],
     "missing": "The public URL returned DEPLOYMENT_DISABLED. Restore hosting and deploy the reviewed revision, then repeat the public check.",

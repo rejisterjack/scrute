@@ -1,0 +1,38 @@
+name: "Usage question"
+description: "Ask how to set up or use Scrute."
+title: "[Question] "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search [existing issues](https://github.com/rejisterjack/scrute/issues) first. This form is public.
+        Omit API keys, proprietary patches, confidential review text, private repository names and author details. [Report a vulnerability privately](https://github.com/rejisterjack/scrute/security/advisories/new).
+  - type: dropdown
+    id: area
+    attributes:
+      label: "Affected area"
+      description: "Which part of Scrute is involved?"
+      options:
+        - "Staged diff"
+        - "Push range or hook"
+        - "Configuration"
+        - "Provider"
+        - "Review output"
+        - "Other or unsure"
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: What are you trying to do?
+      description: Include the version, platform and the result you need.
+    validations:
+      required: true
+  - type: textarea
+    id: attempts
+    attributes:
+      label: What have you tried?
+      description: Link any guides you followed and give a small, sanitized example.
+    validations:
+      required: true

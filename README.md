@@ -1,8 +1,10 @@
 # Scrute
 
-Review your diff before your teammates do — using your own API key, on your machine.
+Review staged changes or a Git push with Claude or GPT. Scrute runs locally and sends the selected diff and context to your provider.
 
-Scrute is a local CLI. It reads the staged git diff and nearby file context, sends that to Claude or GPT with your key, and prints a structured review: a summary, issues ranked `critical`, `warning`, or `suggestion`, and file:line references. Nothing is hosted by Scrute. The only network call is the one to the model API you chose.
+[Get started](#install) · [Contribute](CONTRIBUTING.md) · [Get help](SUPPORT.md) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md)
+
+Use your own API key. The CLI reports findings by file, line and severity. Check the [configuration](#configuration) before reviewing private code.
 
 Scrute is not a substitute for human review, a hosted PR bot, or a security scanner.
 
@@ -109,6 +111,16 @@ go test -race ./...
 
 GitHub Actions runs the race tests, `golangci-lint`, and `govulncheck` only on a push to `main`. A pull request, `dev`, any other branch, a tag push, a schedule, and a manual run do not start CI or CD. Provider tests use a local HTTP server. A production publish runs on that same push when the commit subject starts with `release: v` and a version (`release: v1.2.3`). Any other push to `main` runs checks only. The Vercel site builds only for `main`, and that build is production.
 
+Publication requires the [CI checks](.github/workflows/ci.yml) to pass on the same main branch commit.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+## Community
+
+[Report a bug](https://github.com/rejisterjack/scrute/issues/new?template=bug_report.yml) · [Request a feature](https://github.com/rejisterjack/scrute/issues/new?template=feature_request.yml) · [Improve the docs](https://github.com/rejisterjack/scrute/issues/new?template=documentation.yml)
+
+Read the [contribution guide](CONTRIBUTING.md) and [code of conduct](CODE_OF_CONDUCT.md). For sensitive findings, [report privately](https://github.com/rejisterjack/scrute/security/advisories/new).
+
+[Release verification](docs/status/RELEASE_VERIFICATION.md) · [Project status](docs/status/PROJECT_STATUS_REPORT.md) · [MIT](LICENSE)

@@ -23,3 +23,10 @@ jobs:
           version: v2.15.0
       - name: govulncheck
         run: go run golang.org/x/vuln/cmd/govulncheck@v1.9.0 ./...
+
+  release:
+    needs: test
+    if: "startsWith(github.event.head_commit.message, 'release: v')"
+    permissions:
+      contents: write
+    uses: ./.github/workflows/release.yml
