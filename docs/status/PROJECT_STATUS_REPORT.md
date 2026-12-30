@@ -43,6 +43,7 @@
 - CLI tests exercised temporary Git histories, hook management, committed ranges versus index, omitted changes, provider failures and both HTTP adapters against local fixtures.
 - Chrome verified both local link targets, the favicon and small screens with no horizontal overflow or uncaught errors.
 - Cross-compiled the CLI for Darwin, Linux and Windows on amd64 and arm64 with CGO_ENABLED=0. Only the host binary was exercised natively. Browser checks used Chrome at 1440×900, 360×720 and 320×720.
+- GoReleaser 2.20.7 passed `goreleaser check` and `goreleaser release --snapshot --skip=publish` in a temporary clone. All six archives passed `shasum -a 256 -c checksums.txt`. The macOS arm64 archive build reported `scrute 0.2.1-SNAPSHOT-7975055`.
 - Anonymous HEAD https://github.com/rejisterjack/scrute returned HTTP 200. This verifies repository visibility only.
 - `curl -sS -D - -o /dev/null https://scrute.rejisterjack.com/ → HTTP 402, x-vercel-error DEPLOYMENT_DISABLED`
 
