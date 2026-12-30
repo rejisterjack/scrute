@@ -1,0 +1,152 @@
+{
+  "product": "scrute",
+  "commit": "241dd55b6b4bb5405ce93187ec03afb6fa942c08",
+  "branch": "dev",
+  "date": "2026-12-30",
+  "mode": "all",
+  "platform": "macOS arm64",
+  "local_result": "passed",
+  "release_decision": "hold",
+  "public_probes": [
+    {
+      "url": "https://scrute.rejisterjack.com/",
+      "utc": "2026-12-30T13:21:59+00:00",
+      "http": 402,
+      "curl_exit": 0,
+      "provider": [
+        "x-vercel-error: DEPLOYMENT_DISABLED"
+      ]
+    }
+  ],
+  "remaining": [
+    "The homepage returned HTTP 402 with DEPLOYMENT_DISABLED. Verify the project restriction with the hosting provider before promotion.",
+    "Check both configured model accounts with approved synthetic diffs. Verify actual finding quality, costs, public documentation and release downloads.",
+    "Establish the coverage targets for the full product and its critical modules. Complete sustained load, supported-platform and recovery exercises on the release build.",
+    "Confirm CI and deployment provenance at the approved release revision."
+  ],
+  "steps": [
+    {
+      "name": "workflows",
+      "seconds": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "modules",
+      "seconds": 8,
+      "exit_code": 0
+    },
+    {
+      "name": "tidy",
+      "seconds": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "vet",
+      "seconds": 4,
+      "exit_code": 0
+    },
+    {
+      "name": "unit",
+      "seconds": 13,
+      "exit_code": 0
+    },
+    {
+      "name": "static",
+      "seconds": 1,
+      "exit_code": 0
+    },
+    {
+      "name": "race",
+      "seconds": 28,
+      "exit_code": 0
+    },
+    {
+      "name": "check-skips",
+      "seconds": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "coverage",
+      "seconds": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "binary",
+      "seconds": 4,
+      "exit_code": 0
+    },
+    {
+      "name": "linter",
+      "seconds": 2,
+      "exit_code": 0
+    },
+    {
+      "name": "advisory",
+      "seconds": 8,
+      "exit_code": 0
+    },
+    {
+      "name": "config",
+      "seconds": 1,
+      "exit_code": 0
+    },
+    {
+      "name": "archives",
+      "seconds": 26,
+      "exit_code": 0
+    },
+    {
+      "name": "benchmark",
+      "seconds": 3,
+      "exit_code": 0
+    }
+  ],
+  "step_seconds": 98,
+  "observations": "54 Go top-level tests passed under the race detector, with zero test skips. The provider and Git fixtures include cancellation before dispatch and before a retry. Chromium checked heading, anchor targets and horizontal overflow on the local guide at nine widths.",
+  "test_counts": {
+    "go_top_level_pass_by_package": {
+      "github.com/rejisterjack/scrute/internal/config": 7,
+      "github.com/rejisterjack/scrute/internal/cli": 17,
+      "github.com/rejisterjack/scrute/internal/provider": 1,
+      "github.com/rejisterjack/scrute/internal/hook": 4,
+      "github.com/rejisterjack/scrute/internal/gitdiff": 11,
+      "github.com/rejisterjack/scrute/internal/provider/anthropic": 2,
+      "github.com/rejisterjack/scrute/internal/render": 1,
+      "github.com/rejisterjack/scrute/internal/provider/openai": 2,
+      "github.com/rejisterjack/scrute/internal/review": 9
+    },
+    "go_pass_including_subtests": 54,
+    "go_skip": 0
+  },
+  "coverage_percent": {
+    "statements": 83.0,
+    "scope": "Go race profile across all selected packages using `-coverpkg=./...`. Separate subprocesses and browser runs do not contribute."
+  },
+  "performance_note": "",
+  "benchmark_samples_ns": {
+    "BenchmarkValidateReview": [
+      2368.0,
+      2310.0,
+      2290.0
+    ]
+  },
+  "artifact_sha256": {
+    "scrute_0.2.1-SNAPSHOT-241dd55_darwin_amd64.tar.gz": "56ffb41e7c85ce12db64c852257108dbe8bae25731de8f70b63667109a21f53e",
+    "scrute_0.2.1-SNAPSHOT-241dd55_darwin_arm64.tar.gz": "d0189d6c79577188dd09406f449a40b7dafdeaadf03e0ad35cfb73448bfeac5d",
+    "scrute_0.2.1-SNAPSHOT-241dd55_linux_amd64.tar.gz": "4282c0e95309f13dbe00bf07b2d4e3e62266f12efc6d7b69a4b47cd2b2294909",
+    "scrute_0.2.1-SNAPSHOT-241dd55_linux_arm64.tar.gz": "1fd81b6944d946c1ba4c4556754207ceb29512463125afa49b8720f716e161ed",
+    "scrute_0.2.1-SNAPSHOT-241dd55_windows_amd64.zip": "7f09ff22aa67e64cc11342cc847bee24b28179583a9805371b158db2a4ca6115",
+    "scrute_0.2.1-SNAPSHOT-241dd55_windows_arm64.zip": "74e27fa58b370b66dffc6090079037209357e3b46378b2632434e842fc26a902",
+    "scrute": "371204a781bbcda38a0cd65c9f63027536b2d3989753798b8e586c74cdc40971"
+  },
+  "features": {
+    "total": 8,
+    "by_review": {
+      "local_evidence": 6,
+      "external_required": 2
+    }
+  },
+  "task_count": 8,
+  "runner_result_sha256": "4ae30d640e23869a75b41519074ba801b5b6b4629ad4e0c1c1f2429f02807488",
+  "other_changes_since_run": []
+}

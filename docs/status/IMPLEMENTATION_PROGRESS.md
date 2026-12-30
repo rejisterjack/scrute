@@ -14,3 +14,7 @@
 - scrute-08 · 🛑 Broken · Restore the static guide and verify release links. Confirm both providers against a throwaway repository with synthetic changes and authorized accounts before promising live review quality.
 
 The public URL returned DEPLOYMENT_DISABLED. Restore hosting and deploy the reviewed revision, then repeat the public check. See [verification](RELEASE_VERIFICATION.md).
+
+## Latest release evidence
+
+[Production readiness](PRODUCTION_READINESS.md) · [Feature matrix](FEATURE_TEST_MATRIX.md) · [Release checklist](RELEASE_CHECKLIST.md)

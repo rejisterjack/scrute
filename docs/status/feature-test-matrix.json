@@ -1,0 +1,151 @@
+[
+  {
+    "id": "scrute-001",
+    "feature": "Validate configuration and recursive exclusions",
+    "phase": "Core",
+    "source": "docs/status/project-status.json#/0",
+    "source_doc": "README.md § Configuration",
+    "tasks": [
+      "scrute-01"
+    ],
+    "implementation": [
+      "internal/config/config.go"
+    ],
+    "verification": [
+      "internal/config/config_test.go"
+    ],
+    "status": "local_evidence"
+  },
+  {
+    "id": "scrute-002",
+    "feature": "Select staged changes and commit ranges",
+    "phase": "Core",
+    "source": "docs/status/project-status.json#/1",
+    "source_doc": "README.md § Review a change",
+    "tasks": [
+      "scrute-02"
+    ],
+    "implementation": [
+      "internal/gitdiff/gitdiff.go"
+    ],
+    "verification": [
+      "internal/gitdiff/gitdiff_test.go"
+    ],
+    "status": "local_evidence"
+  },
+  {
+    "id": "scrute-003",
+    "feature": "Bound and partition model inputs",
+    "phase": "Workflow",
+    "source": "docs/status/project-status.json#/2",
+    "source_doc": "README.md § Limits",
+    "tasks": [
+      "scrute-03"
+    ],
+    "implementation": [
+      "internal/review/budget.go",
+      "internal/review/prompt.go"
+    ],
+    "verification": [
+      "internal/review/review_test.go",
+      "internal/config/config_test.go"
+    ],
+    "status": "local_evidence"
+  },
+  {
+    "id": "scrute-004",
+    "feature": "Validate findings against each submitted chunk",
+    "phase": "Workflow",
+    "source": "docs/status/project-status.json#/3",
+    "source_doc": "README.md § Review a change",
+    "tasks": [
+      "scrute-04"
+    ],
+    "implementation": [
+      "internal/review/runner.go",
+      "internal/review/review.go"
+    ],
+    "verification": [
+      "internal/review/cancel_test.go",
+      "internal/review/review_test.go",
+      "internal/render/render_test.go"
+    ],
+    "status": "local_evidence"
+  },
+  {
+    "id": "scrute-005",
+    "feature": "Verify provider selection, output and failure exits",
+    "phase": "Workflow",
+    "source": "docs/status/project-status.json#/4",
+    "source_doc": "README.md § Exit codes",
+    "tasks": [
+      "scrute-05"
+    ],
+    "implementation": [
+      "internal/provider/provider.go",
+      "internal/provider/openai/openai.go",
+      "internal/provider/anthropic/anthropic.go"
+    ],
+    "verification": [
+      "internal/provider/provider_test.go",
+      "internal/provider/anthropic/anthropic_test.go",
+      "internal/provider/openai/openai_test.go"
+    ],
+    "status": "external_required"
+  },
+  {
+    "id": "scrute-006",
+    "feature": "Review a real push range through the opt-in hook",
+    "phase": "Workflow",
+    "source": "docs/status/project-status.json#/5",
+    "source_doc": "README.md § Review a change",
+    "tasks": [
+      "scrute-06"
+    ],
+    "implementation": [
+      "internal/hook/hook.go"
+    ],
+    "verification": [
+      "internal/hook/hook_test.go",
+      "internal/cli/cli_test.go"
+    ],
+    "status": "local_evidence"
+  },
+  {
+    "id": "scrute-007",
+    "feature": "Build distributions and correct provider disclosures",
+    "phase": "Release",
+    "source": "docs/status/project-status.json#/6",
+    "source_doc": "README.md § Install",
+    "tasks": [
+      "scrute-07"
+    ],
+    "implementation": [
+      "go.mod",
+      ".goreleaser.yaml",
+      "site/index.html",
+      "README.md"
+    ],
+    "verification": [
+      "scripts/verify-release.sh"
+    ],
+    "status": "local_evidence"
+  },
+  {
+    "id": "scrute-008",
+    "feature": "Restore the public site",
+    "phase": "Release",
+    "source": "docs/status/project-status.json#/7",
+    "source_doc": "README.md",
+    "tasks": [
+      "scrute-08"
+    ],
+    "implementation": [
+      "README.md"
+    ],
+    "verification": [
+      "scripts/verify-release.sh"
+    ],
+    "status": "external_required"
+  }
+]
