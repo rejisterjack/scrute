@@ -144,6 +144,7 @@
       "README.md"
     ],
     "verification": [
+      "scripts/check-guide.cjs",
       "scripts/verify-release.sh"
     ],
     "status": "external_required"

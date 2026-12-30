@@ -58,6 +58,19 @@ Full coverage targets, the 60-minute workload and the complete platform matrix r
 | `scrute_0.2.1-SNAPSHOT-241dd55_windows_arm64.zip` | `74e27fa58b370b66dffc6090079037209357e3b46378b2632434e842fc26a902` |
 | `scrute` | `371204a781bbcda38a0cd65c9f63027536b2d3989753798b8e586c74cdc40971` |
 
+## Guide browser checks
+
+A separate browser run checked the local guide at nine widths from 320 to 1920 px. Chromium and WebKit passed the [guide test](../../scripts/check-guide.cjs). An offline Linux Firefox ESR container separately verified one main heading, local anchors and horizontal overflow at the same widths.
+
+Reproduce on a host that supports all three Playwright engines. Use Node 24 and a temporary dependency directory. To test one installed engine, append its name to the last command.
+
+```bash
+tools=$(mktemp -d)
+npm install --prefix "$tools" --no-save playwright@1.66.1
+"$tools/node_modules/.bin/playwright" install chromium firefox webkit
+NODE_PATH="$tools/node_modules" node scripts/check-guide.cjs
+```
+
 ## External checks
 
 | UTC | Read-only GET | HTTP | Provider response |

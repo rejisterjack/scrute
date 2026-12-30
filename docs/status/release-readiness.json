@@ -148,5 +148,21 @@
   },
   "task_count": 8,
   "runner_result_sha256": "4ae30d640e23869a75b41519074ba801b5b6b4629ad4e0c1c1f2429f02807488",
-  "other_changes_since_run": []
+  "other_changes_since_run": [],
+  "additional_checks": [
+    {
+      "test": "scripts/check-guide.cjs",
+      "engines": [
+        "chromium",
+        "webkit"
+      ],
+      "viewports": 9,
+      "result": "passed"
+    },
+    {
+      "test": "isolated iframe in Linux Firefox ESR",
+      "viewports": 9,
+      "result": "passed"
+    }
+  ]
 }

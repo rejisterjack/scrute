@@ -17,7 +17,7 @@ Use the row IDs with [the JSON index](feature-test-matrix.json). Source pointers
 | scrute-005 | Verify provider selection, output and failure exits | scrute-05 | [`internal/provider/provider.go`](../../internal/provider/provider.go), [`internal/provider/openai/openai.go`](../../internal/provider/openai/openai.go) | [`internal/provider/provider_test.go`](../../internal/provider/provider_test.go), [`internal/provider/anthropic/anthropic_test.go`](../../internal/provider/anthropic/anthropic_test.go), [`internal/provider/openai/openai_test.go`](../../internal/provider/openai/openai_test.go) | external required |
 | scrute-006 | Review a real push range through the opt-in hook | scrute-06 | [`internal/hook/hook.go`](../../internal/hook/hook.go) | [`internal/hook/hook_test.go`](../../internal/hook/hook_test.go), [`internal/cli/cli_test.go`](../../internal/cli/cli_test.go) | local evidence |
 | scrute-007 | Build distributions and correct provider disclosures | scrute-07 | [`go.mod`](../../go.mod), [`.goreleaser.yaml`](../../.goreleaser.yaml) | [`scripts/verify-release.sh`](../../scripts/verify-release.sh) | local evidence |
-| scrute-008 | Restore the public site | scrute-08 | [`README.md`](../../README.md) | [`scripts/verify-release.sh`](../../scripts/verify-release.sh) | external required |
+| scrute-008 | Restore the public site | scrute-08 | [`README.md`](../../README.md) | [`scripts/check-guide.cjs`](../../scripts/check-guide.cjs), [`scripts/verify-release.sh`](../../scripts/verify-release.sh) | external required |
 
 ## Task cross-reference
 
