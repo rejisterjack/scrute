@@ -12,6 +12,10 @@ func TestMatch(t *testing.T) {
 		path    string
 		want    bool
 	}{
+		{"**/secrets/**", "app/private/secrets/key", true},
+		{"apps/*/**/generated/*.go", "apps/my/generated/a.go", true},
+		{"apps/*/**/generated/*.go", "apps/my/a/b/generated/a.go", true},
+		{"**/secrets/**", "app/notsecrets/abc", false},
 		{".env", ".env", true},
 		{".env", "app/.env", true},
 		{".env", ".env.local", false},
@@ -107,5 +111,17 @@ func TestRejectsUnknownProvider(t *testing.T) {
 	}
 	if _, err := Load(dir); err == nil {
 		t.Fatal("expected error")
+	}
+}
+
+func TestConfigRejectsAmbiguousExclusions(t *testing.T) {
+	for _, body := range []string{"exclud: [file]", "exclude: ['[']", "exclude: ['']", "exclude: [file]\n---\nexclude: []"} {
+		dir := t.TempDir()
+		if err := os.WriteFile(filepath.Join(dir, FileName), []byte(body), 0600); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := Load(dir); err == nil {
+			t.Errorf("accepted %q", body)
+		}
 	}
 }

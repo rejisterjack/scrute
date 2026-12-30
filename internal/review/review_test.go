@@ -214,3 +214,14 @@ func hasSeverity(rev Review, severity string) bool {
 	}
 	return false
 }
+
+func TestAnchorsAndIncompleteReviewsRetry(t *testing.T) {
+	const valid = `{"summary":"Ok","issues":[{"file":"main.go","line":2,"title":"Look","detail":"check","severity":"warning"}]}`
+	for _, bad := range []string{`{"summary":"ok"}`, `{"summary":"ok","issues":null}`, strings.Replace(valid, "main.go", "other.go", 1), strings.Replace(valid, ":2", ":3", 1), strings.Replace(valid, ":2", ":null", 1)} {
+		m := &scripted{raw: []string{bad, valid}}
+		got, err := (Runner{Model: m, MaxDiffBytes: 1000}).Run(context.Background(), []gitdiff.FileChange{{Path: "main.go", Text: "a\nb\n"}})
+		if err != nil || len(m.calls) != 2 || len(got.Review.Issues) != 1 {
+			t.Fatalf("review=%+v err=%v calls=%d", got, err, len(m.calls))
+		}
+	}
+}

@@ -1,0 +1,98 @@
+[
+  {
+    "feature": "Validate configuration and recursive exclusions",
+    "phase": "Core",
+    "status": "✅ Done",
+    "evidence": [
+      "internal/config/config.go:20",
+      "internal/config/config_test.go:9"
+    ],
+    "missing": "",
+    "source_doc": "README.md § Configuration"
+  },
+  {
+    "feature": "Select staged changes and commit ranges",
+    "phase": "Core",
+    "status": "✅ Done",
+    "evidence": [
+      "internal/gitdiff/gitdiff.go:108",
+      "internal/gitdiff/gitdiff_test.go:14",
+      "internal/cli/cli_test.go:182"
+    ],
+    "missing": "",
+    "source_doc": "README.md § Review a change"
+  },
+  {
+    "feature": "Bound and partition model inputs",
+    "phase": "Workflow",
+    "status": "✅ Done",
+    "evidence": [
+      "internal/review/budget.go:12",
+      "internal/review/prompt.go:11",
+      "internal/review/review_test.go:82"
+    ],
+    "missing": "",
+    "source_doc": "README.md § Limits"
+  },
+  {
+    "feature": "Validate findings against each submitted chunk",
+    "phase": "Workflow",
+    "status": "✅ Done",
+    "evidence": [
+      "internal/review/runner.go:85",
+      "internal/review/review.go:72",
+      "internal/review/review_test.go:218"
+    ],
+    "missing": "",
+    "source_doc": "README.md § Review a change"
+  },
+  {
+    "feature": "Verify provider selection, output and failure exits",
+    "phase": "Workflow",
+    "status": "✅ Done",
+    "evidence": [
+      "internal/provider/openai/openai_test.go:12",
+      "internal/provider/anthropic/anthropic_test.go:12",
+      "internal/render/render_test.go:11",
+      "internal/cli/cli_test.go:352"
+    ],
+    "missing": "",
+    "source_doc": "README.md § Exit codes"
+  },
+  {
+    "feature": "Review a real push range through the opt-in hook",
+    "phase": "Workflow",
+    "status": "✅ Done",
+    "evidence": [
+      "internal/hook/hook.go:19",
+      "internal/hook/hook_test.go:12",
+      "internal/cli/cli_test.go:435"
+    ],
+    "missing": "",
+    "source_doc": "README.md § Review a change"
+  },
+  {
+    "feature": "Build distributions and correct provider disclosures",
+    "phase": "Release",
+    "status": "✅ Done",
+    "evidence": [
+      "go.mod:1",
+      ".goreleaser.yaml:1",
+      "site/index.html:1",
+      "README.md:44"
+    ],
+    "missing": "",
+    "source_doc": "README.md § Install"
+  },
+  {
+    "feature": "Restore the public site",
+    "phase": "Release",
+    "status": "🛑 Broken",
+    "evidence": [
+      "README.md:17",
+      "curl -sS -D - -o /dev/null https://scrute.rejisterjack.com/ → HTTP 402, x-vercel-error DEPLOYMENT_DISABLED"
+    ],
+    "missing": "The public URL returned DEPLOYMENT_DISABLED. Restore hosting and deploy the reviewed revision, then repeat the public check.",
+    "source_doc": "README.md"
+  }
+]

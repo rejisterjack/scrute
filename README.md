@@ -41,11 +41,11 @@ $ scrute
 scrute  anthropic/claude-sonnet-5-5
 
 Summary
-  The change drops a nil check before the map lookup.
+  The change removes initialization before the map assignment.
 
 Critical
-  internal/pay.go:42  Nil map lookup
-    m[k] panics when m is nil.
+  internal/pay.go:42  Nil map assignment
+    m[k] = v panics when m is nil.
 
 Warning
   main.go:10  Ignored error
@@ -76,7 +76,7 @@ exclude:
   - "dist/**"
 ```
 
-Flags `--provider`, `--model`, and `--strictness` override the file for one run. An `exclude` list in the file replaces the defaults, so copy the entries you still want. Binaries and gitlinks are never sent.
+Flags `--provider`, `--model`, and `--strictness` override the file for one run. An `exclude` list in the file replaces the defaults, so copy the entries you still want. Binaries and gitlinks are never sent. A whole `**` path segment matches zero or more directories, including inside patterns such as `apps/**/generated/**`. Unknown settings, malformed globs and multiple YAML documents fail before model access.
 
 Strictness only changes the prompt. `lenient` asks for likely bugs and security mistakes. `balanced` adds correctness and API misuse. `strict` also asks for maintainability notes.
 
@@ -95,7 +95,7 @@ Keys are read only from the environment and are stripped from error text. `SCRUT
 
 ## Limits
 
-Large diffs are split by file and reviewed in chunks. A single file bigger than `max_diff_bytes` is omitted and the command exits `2` when that was the only reason to fail, so a pre-push hook does not treat an unread file as clean. Raise the limit or review that file yourself. A text blob larger than 32 MiB is omitted the same way. A binary blob larger than that is skipped after an 8 KiB sniff and is not loaded whole.
+Large diffs are split by file and reviewed in chunks. Each finding must reference a file in that chunk and an existing staged line (original line for a deletion), or line zero for a file-wide issue. Missing fields, invalid anchors or malformed reviews trigger one retry and then exit 3 without printing the raw reply. A valid line reference does not establish correctness. A single file bigger than `max_diff_bytes` is omitted and the command exits `2` when that was the only reason to fail, so a pre-push hook does not treat an unread file as clean. Raise the limit or review that file yourself. A text blob larger than 32 MiB is omitted the same way. A binary blob larger than that is skipped after an 8 KiB sniff and is not loaded whole.
 
 ### Review quality honesty
 

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Scrute — review the diff before you push</title>
-  <meta name="description" content="A local CLI that reviews your staged git diff with your own Claude or GPT key. Source stays on your machine.">
+  <meta name="description" content="Scrute sends your staged diff and nearby code to Claude or GPT for review using your own API key.">
   <link rel="canonical" href="https://scrute.rejisterjack.com/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <style>
@@ -122,7 +122,7 @@
   <main>
     <p class="mark">Local CLI</p>
     <h1>Review the diff before you push.</h1>
-    <p class="lede">Scrute reads your staged changes and asks Claude or GPT for a structured review, using your own API key. The source stays on your machine.</p>
+    <p class="lede">Scrute sends your staged diff and nearby code directly to Claude or GPT using your own API key. Read the structured review in your terminal.</p>
     <p class="install"><span>$</span> go install github.com/rejisterjack/scrute@latest</p>
     <ol>
       <li><b>01</b><span>Export <code>ANTHROPIC_API_KEY</code> or <code>OPENAI_API_KEY</code>.</span></li>
@@ -134,16 +134,16 @@
         <span>scrute</span>
         <span>anthropic / claude-sonnet-5-5</span>
       </header>
-      <pre><span class="del">- if m == nil {</span>
+      <pre><span class="del">- if user == nil {</span>
 <span class="del">-     return errMissing</span>
 <span class="del">- }</span>
-  return m[key]
+  return user.Name, nil
 
 <span class="sev">critical</span>  pay.go:42
-Nil map lookup. m[key] panics when m is nil.</pre>
+Reading user.Name panics when user is nil.</pre>
     </section>
     <footer>
-      <p>No account, no hosted diff, no telemetry. Quality still depends on the model.</p>
+      <p>Scrute has no backend or telemetry. Your chosen model provider receives the review request.</p>
       <p>
         <a href="https://github.com/rejisterjack/scrute">Source</a>
         ·

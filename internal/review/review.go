@@ -36,7 +36,7 @@ type UnparsedError struct {
 }
 
 func (e *UnparsedError) Error() string {
-	return "unparsed model response:\n" + e.Raw
+	return "invalid review after retry (model response withheld)"
 }
 
 // Schema is the JSON schema sent to the provider.
@@ -72,10 +72,19 @@ func Schema() map[string]any {
 // Parse validates a model JSON payload.
 func Parse(raw string) (Review, error) {
 	raw = stripFence(strings.TrimSpace(raw))
-	var rev Review
+	var payload struct {
+		Summary string `json:"summary"`
+		Issues  []struct {
+			Severity string `json:"severity"`
+			File     string `json:"file"`
+			Line     *int   `json:"line"`
+			Title    string `json:"title"`
+			Detail   string `json:"detail"`
+		} `json:"issues"`
+	}
 	dec := json.NewDecoder(strings.NewReader(raw))
 	dec.DisallowUnknownFields()
-	if err := dec.Decode(&rev); err != nil {
+	if err := dec.Decode(&payload); err != nil {
 		return Review{}, fmt.Errorf("invalid review JSON: %w", err)
 	}
 	var extra any
@@ -85,11 +94,18 @@ func Parse(raw string) (Review, error) {
 		}
 		return Review{}, fmt.Errorf("invalid review JSON: %w", err)
 	}
+	if payload.Issues == nil {
+		return Review{}, errors.New("issues must be an array")
+	}
+	rev := Review{Summary: payload.Summary, Issues: make([]Issue, 0, len(payload.Issues))}
+	for i, issue := range payload.Issues {
+		if issue.Line == nil {
+			return Review{}, fmt.Errorf("issue %d: missing line", i)
+		}
+		rev.Issues = append(rev.Issues, Issue{Severity: issue.Severity, File: issue.File, Line: *issue.Line, Title: issue.Title, Detail: issue.Detail})
+	}
 	if strings.TrimSpace(rev.Summary) == "" {
 		return Review{}, fmt.Errorf("review summary is empty")
-	}
-	if rev.Issues == nil {
-		rev.Issues = []Issue{}
 	}
 	for i, issue := range rev.Issues {
 		switch issue.Severity {

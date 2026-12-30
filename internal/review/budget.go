@@ -35,7 +35,11 @@ func Pack(files []gitdiff.FileChange, patterns []string, contextLines, maxBytes 
 			omitted = append(omitted, file.Path)
 			continue
 		}
-		sections = append(sections, Section{Path: file.Path, Body: body})
+		lines := strings.Count(file.Text, "\n")
+		if file.Text != "" && !strings.HasSuffix(file.Text, "\n") {
+			lines++
+		}
+		sections = append(sections, Section{Path: file.Path, Body: body, Lines: lines})
 	}
 
 	var current []Section

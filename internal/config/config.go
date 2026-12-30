@@ -2,9 +2,12 @@
 package config
 
 import (
+	"bytes"
 	"errors"
 	"fmt"
+	"io"
 	"os"
+	slashpath "path"
 	"path/filepath"
 	"strings"
 
@@ -76,8 +79,14 @@ func Load(root string) (Config, error) {
 	if err != nil {
 		return Config{}, err
 	}
-	if err := yaml.Unmarshal(body, &cfg); err != nil {
+	dec := yaml.NewDecoder(bytes.NewReader(body))
+	dec.KnownFields(true)
+	if err := dec.Decode(&cfg); err != nil && !errors.Is(err, io.EOF) {
 		return Config{}, fmt.Errorf("parse %s: %w", path, err)
+	}
+	var extra any
+	if err := dec.Decode(&extra); !errors.Is(err, io.EOF) {
+		return Config{}, fmt.Errorf("%s must contain one YAML document", path)
 	}
 	cfg.normalize()
 	if err := cfg.Validate(); err != nil {
@@ -125,6 +134,14 @@ func (c Config) Validate() error {
 	default:
 		return fmt.Errorf("fail_on must be none, suggestion, warning, or critical, got %q", c.FailOn)
 	}
+	for _, pattern := range c.Exclude {
+		if strings.TrimSpace(pattern) == "" {
+			return fmt.Errorf("exclude patterns cannot be blank")
+		}
+		if _, err := slashpath.Match(filepath.ToSlash(pattern), ""); err != nil {
+			return fmt.Errorf("invalid exclude pattern %q: %w", pattern, err)
+		}
+	}
 	if c.ContextLines < 0 {
 		return fmt.Errorf("context_lines must be zero or greater")
 	}
@@ -152,43 +169,26 @@ func Match(pattern, path string) bool {
 	if pattern == "" || path == "" {
 		return false
 	}
-	if pattern == "**" {
-		return true
+	if !strings.Contains(pattern, "/") && pattern != "**" {
+		ok, _ := slashpath.Match(pattern, slashpath.Base(path))
+		return ok
 	}
-	if strings.HasSuffix(pattern, "/**") {
-		prefix := strings.TrimSuffix(pattern, "/**")
-		return path == prefix || strings.HasPrefix(path, prefix+"/")
-	}
-	if strings.HasPrefix(pattern, "**/") {
-		rest := strings.TrimPrefix(pattern, "**/")
-		if matchPath(rest, path) {
-			return true
-		}
-		parts := strings.Split(path, "/")
-		for i := range parts {
-			if matchPath(rest, strings.Join(parts[i:], "/")) {
-				return true
+	// dp[j] says whether the preceding pattern matched j complete path segments.
+	parts := strings.Split(path, "/")
+	dp := make([]bool, len(parts)+1)
+	dp[0] = true
+	for _, segment := range strings.Split(pattern, "/") {
+		if segment == "**" {
+			for j := 1; j < len(dp); j++ {
+				dp[j] = dp[j] || dp[j-1]
 			}
+			continue
 		}
-		return false
+		for j := len(parts); j > 0; j-- {
+			match, _ := slashpath.Match(segment, parts[j-1])
+			dp[j] = dp[j-1] && match
+		}
+		dp[0] = false
 	}
-	if matchPath(pattern, path) {
-		return true
-	}
-	if !strings.Contains(pattern, "/") {
-		return matchPath(pattern, pathBase(path))
-	}
-	return false
-}
-
-func matchPath(pattern, path string) bool {
-	ok, err := filepath.Match(pattern, path)
-	return err == nil && ok
-}
-
-func pathBase(path string) string {
-	if i := strings.LastIndex(path, "/"); i >= 0 {
-		return path[i+1:]
-	}
-	return path
+	return dp[len(parts)]
 }

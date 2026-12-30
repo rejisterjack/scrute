@@ -64,7 +64,7 @@ func (r Runner) Run(ctx context.Context, files []gitdiff.FileChange) (Outcome, e
 		for _, section := range chunk {
 			out.Sent = append(out.Sent, section.Path)
 		}
-		rev, inTok, outTok, err := r.complete(ctx, system, user)
+		rev, inTok, outTok, err := r.complete(ctx, system, user, chunk)
 		out.Input += inTok
 		out.Output += outTok
 		if err != nil {
@@ -77,12 +77,12 @@ func (r Runner) Run(ctx context.Context, files []gitdiff.FileChange) (Outcome, e
 	return out, nil
 }
 
-func (r Runner) complete(ctx context.Context, system, user string) (Review, int, int, error) {
+func (r Runner) complete(ctx context.Context, system, user string, chunk []Section) (Review, int, int, error) {
 	raw, inTok, outTok, err := r.Model.Complete(ctx, r.ModelName, system, user)
 	if err != nil {
 		return Review{}, inTok, outTok, err
 	}
-	rev, err := Parse(raw)
+	rev, err := parseChunk(raw, chunk)
 	if err == nil {
 		return rev, inTok, outTok, nil
 	}
@@ -93,9 +93,31 @@ func (r Runner) complete(ctx context.Context, system, user string) (Review, int,
 	if err2 != nil {
 		return Review{}, inTok, outTok, err2
 	}
-	rev, err = Parse(raw)
+	rev, err = parseChunk(raw, chunk)
 	if err != nil {
 		return Review{}, inTok, outTok, &UnparsedError{Raw: strings.TrimSpace(raw)}
 	}
 	return rev, inTok, outTok, nil
+}
+
+// Validate against this request, never the worktree or a neighboring chunk.
+func parseChunk(raw string, chunk []Section) (Review, error) {
+	rev, err := Parse(raw)
+	if err != nil {
+		return Review{}, err
+	}
+	paths := make(map[string]int, len(chunk))
+	for _, s := range chunk {
+		paths[s.Path] = s.Lines
+	}
+	for i, item := range rev.Issues {
+		n, ok := paths[item.File]
+		if !ok {
+			return Review{}, fmt.Errorf("issue %d: use a file from this request", i)
+		}
+		if item.Line > n {
+			return Review{}, fmt.Errorf("issue %d: line must be between 0 and %d", i, n)
+		}
+	}
+	return rev, nil
 }

@@ -1,3 +1,5 @@
+> Historical snapshot. See the [2026-12-30 verification](docs/status/RELEASE_VERIFICATION.md) for the current release decision.
+
 # Ship report
 
 Testing finished on 21 Nov 2026. The race suite passed, the CLI was run against a local model stub, and the marketing page was checked in Chrome. 43 features passed. The decision is GO.
