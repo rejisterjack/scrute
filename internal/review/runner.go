@@ -78,6 +78,9 @@ func (r Runner) Run(ctx context.Context, files []gitdiff.FileChange) (Outcome, e
 }
 
 func (r Runner) complete(ctx context.Context, system, user string, chunk []Section) (Review, int, int, error) {
+	if err := ctx.Err(); err != nil {
+		return Review{}, 0, 0, err
+	}
 	raw, inTok, outTok, err := r.Model.Complete(ctx, r.ModelName, system, user)
 	if err != nil {
 		return Review{}, inTok, outTok, err
@@ -85,6 +88,9 @@ func (r Runner) complete(ctx context.Context, system, user string, chunk []Secti
 	rev, err := parseChunk(raw, chunk)
 	if err == nil {
 		return rev, inTok, outTok, nil
+	}
+	if err := ctx.Err(); err != nil {
+		return Review{}, inTok, outTok, err
 	}
 	retryUser := user + "\n\nThe previous response was invalid: " + err.Error() + "\nReturn one review JSON object with a summary and an issues array."
 	raw, in2, out2, err2 := r.Model.Complete(ctx, r.ModelName, system, retryUser)
